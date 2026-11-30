@@ -1,32 +1,39 @@
 <footer>
-<div class="shell footer">
-<div class="footer-brand">
-<a class="brand" routerLink="/">
-<span class="brand-icon">ϟ</span>
-<span>flash<span class="brand-accent">express</span>
-</span>
-</a>
-<p>Soluções gráficas e produtos personalizados em Santo Anastácio e região.</p>
-</div>
-<div>
-<h3>Produtos</h3>
-<a routerLink="/produtos">Catálogo completo</a>
-<a routerLink="/produtos" [queryParams]="{categoria:'empresarial'}">Para empresas</a>
-<a routerLink="/produtos" [queryParams]="{categoria:'presentes'}">Brindes e presentes</a>
-</div>
-<div>
-<h3>Flash Express</h3>
-<a routerLink="/sobre">Sobre nós</a>
-<a routerLink="/contato">Atendimento</a>
-<a routerLink="/orcamento">Meu orçamento</a>
-</div>
-<div>
-<h3>Atendimento</h3>
-<p>Solicite valores e prazos pelo nosso orçamento online.</p>
-<a class="text-link" routerLink="/contato">Saiba mais →</a>
-</div>
-</div>
-<div class="footer-bottom">
-<div class="shell">© 2026 Flash Express · Trabalho de conclusão de curso</div>
-</div>
+  <div class="shell footer">
+    <div class="footer-brand">
+      <a class="brand" routerLink="/">
+        <span class="brand-icon">ϟ</span>
+        <span>flash<span class="brand-accent">express</span> </span>
+      </a>
+      <p>
+        Soluções gráficas e produtos personalizados em Santo Anastácio e região.
+      </p>
+    </div>
+    <div>
+      <h3>Produtos</h3>
+      <a routerLink="/produtos">Catálogo completo</a>
+      <a routerLink="/produtos" [queryParams]="{ categoria: 'empresarial' }"
+        >Para empresas</a
+      >
+      <a routerLink="/produtos" [queryParams]="{ categoria: 'presentes' }"
+        >Brindes e presentes</a
+      >
+    </div>
+    <div>
+      <h3>Flash Express</h3>
+      <a routerLink="/sobre">Sobre nós</a>
+      <a routerLink="/contato">Atendimento</a>
+      <a routerLink="/orcamento">Meu orçamento</a>
+    </div>
+    <div>
+      <h3>Atendimento</h3>
+      <p>Solicite valores e prazos pelo nosso orçamento online.</p>
+      <a class="text-link" routerLink="/contato">Saiba mais →</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="shell">
+      © 2026 Flash Express · Trabalho de conclusão de curso
+    </div>
+  </div>
 </footer>

@@ -1,39 +1,109 @@
 <section class="shell page">
-<div class="breadcrumb">
-<a routerLink="/">Início</a>
-<span>/</span> Orçamento</div>
-<span class="eyebrow">SEU PEDIDO</span>
-<h1>Meu orçamento</h1>
-<p class="lead">Revise seus produtos e envie a solicitação para atendimento.</p>@if(result();as r){<div class="panel success">
-<span class="eyebrow">SOLICITAÇÃO REGISTRADA</span>
-<h2>{{r.reference}}</h2>
-<p>Seu orçamento foi registrado. Para iniciar o atendimento, confirme o envio da mensagem no WhatsApp.</p>@if(r.whatsappUrl){<a class="btn whatsapp" [href]="r.whatsappUrl" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>}@else{<p class="muted">WhatsApp ainda não configurado. Copie sua solicitação.</p>}<button class="btn secondary" (click)="copy()">Copiar mensagem</button>
-<p role="status">{{copyStatus()}}</p>
-<textarea readonly rows="9" [value]="r.message" aria-label="Mensagem de orçamento">
-</textarea>
-<a class="text-link" routerLink="/produtos">Voltar ao catálogo →</a>
-</div>}@else if(cart.count()===0){<div class="panel empty">
-<h2>Seu orçamento está vazio.</h2>
-<p>Escolha produtos no catálogo para começar.</p>
-<a class="btn primary" routerLink="/produtos">Explorar catálogo</a>
-</div>}@else{<div class="quote-grid">
-<div class="quote-items">@for(i of cart.items();track $index;let idx=$index){<article class="quote-item">
-<img [src]="i.product.image" [alt]="i.product.name">
-<div>
-<h3>{{i.product.name}}</h3>
-<p class="muted">{{i.details || 'Sem detalhes adicionais'}}</p>
-<label>Quantidade <input type="number" min="1" max="100000" step="1" [ngModel]="i.quantity" (ngModelChange)="changeQty(idx,$event)" [disabled]="busy()">
-</label>
-</div>
-<button class="remove" (click)="cart.remove(idx)" [disabled]="busy()" aria-label="Remover produto">Remover</button>
-</article>}<a routerLink="/produtos" class="text-link">+ Adicionar mais produtos</a>
-</div>
-<aside class="panel summary">
-<h2>Resumo</h2>
-<p>{{cart.count()}} item(ns) no orçamento</p>
-<label>Observações gerais<textarea [(ngModel)]="notes" maxlength="500" rows="4" placeholder="Prazo desejado, finalidade..." [disabled]="busy()">
-</textarea>
-</label>
-<p class="muted small">Não inclua dados sensíveis. A solicitação será registrada e a mensagem será aberta no WhatsApp. Não há pagamento pelo site.</p>@if(error()){<p class="error" role="alert">{{error()}}</p>}<button class="btn whatsapp" [disabled]="busy()" (click)="submit()">{{busy()?'Registrando...':'Registrar e abrir WhatsApp ↗'}}</button>
-</aside>
-</div>}</section>
+  <div class="breadcrumb">
+    <a routerLink="/">Início</a>
+    <span>/</span> Orçamento
+  </div>
+  <span class="eyebrow">SEU PEDIDO</span>
+  <h1>Meu orçamento</h1>
+  <p class="lead">
+    Revise seus produtos e envie a solicitação para atendimento.
+  </p>
+  @if (result(); as r) {
+    <div class="panel success">
+      <span class="eyebrow">SOLICITAÇÃO REGISTRADA</span>
+      <h2>{{ r.reference }}</h2>
+      <p>
+        Seu orçamento foi registrado. Para iniciar o atendimento, confirme o
+        envio da mensagem no WhatsApp.
+      </p>
+      @if (r.whatsappUrl) {
+        <a
+          class="btn whatsapp"
+          [href]="r.whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Abrir WhatsApp ↗</a
+        >
+      } @else {
+        <p class="muted">
+          WhatsApp ainda não configurado. Copie sua solicitação.
+        </p>
+      }
+      <button class="btn secondary" (click)="copy()">Copiar mensagem</button>
+      <p role="status">{{ copyStatus() }}</p>
+      <textarea
+        readonly
+        rows="9"
+        [value]="r.message"
+        aria-label="Mensagem de orçamento"
+      ></textarea>
+      <a class="text-link" routerLink="/produtos">Voltar ao catálogo →</a>
+    </div>
+  } @else if (cart.count() === 0) {
+    <div class="panel empty">
+      <h2>Seu orçamento está vazio.</h2>
+      <p>Escolha produtos no catálogo para começar.</p>
+      <a class="btn primary" routerLink="/produtos">Explorar catálogo</a>
+    </div>
+  } @else {
+    <div class="quote-grid">
+      <div class="quote-items">
+        @for (i of cart.items(); track $index; let idx = $index) {
+          <article class="quote-item">
+            <img [src]="i.product.image" [alt]="i.product.name" />
+            <div>
+              <h3>{{ i.product.name }}</h3>
+              <p class="muted">{{ i.details || "Sem detalhes adicionais" }}</p>
+              <label
+                >Quantidade
+                <input
+                  type="number"
+                  min="1"
+                  max="100000"
+                  step="1"
+                  [ngModel]="i.quantity"
+                  (ngModelChange)="changeQty(idx, $event)"
+                  [disabled]="busy()"
+                />
+              </label>
+            </div>
+            <button
+              class="remove"
+              (click)="cart.remove(idx)"
+              [disabled]="busy()"
+              aria-label="Remover produto"
+            >
+              Remover
+            </button>
+          </article>
+        }
+        <a routerLink="/produtos" class="text-link"
+          >+ Adicionar mais produtos</a
+        >
+      </div>
+      <aside class="panel summary">
+        <h2>Resumo</h2>
+        <p>{{ cart.count() }} item(ns) no orçamento</p>
+        <label
+          >Observações gerais<textarea
+            [(ngModel)]="notes"
+            maxlength="500"
+            rows="4"
+            placeholder="Prazo desejado, finalidade..."
+            [disabled]="busy()"
+          ></textarea>
+        </label>
+        <p class="muted small">
+          Não inclua dados sensíveis. A solicitação será registrada e a mensagem
+          será aberta no WhatsApp. Não há pagamento pelo site.
+        </p>
+        @if (error()) {
+          <p class="error" role="alert">{{ error() }}</p>
+        }
+        <button class="btn whatsapp" [disabled]="busy()" (click)="submit()">
+          {{ busy() ? "Registrando..." : "Registrar e abrir WhatsApp ↗" }}
+        </button>
+      </aside>
+    </div>
+  }
+</section>

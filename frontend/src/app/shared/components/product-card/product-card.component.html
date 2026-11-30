@@ -1,14 +1,21 @@
-<a [routerLink]="['/produtos',product().id]" class="product-image">
-<img [src]="product().image" [alt]="product().name" loading="lazy">@if(product().priority==='A'){<span class="badge">Em destaque</span>}</a>
-<div class="product-info">
-<span class="eyebrow">{{product().category}}</span>
-<h3>
-<a [routerLink]="['/produtos',product().id]">{{product().name}}</a>
-</h3>
-<p>{{product().description}}</p>
-<div class="product-bottom">
-<span class="muted small">Sob orçamento</span>
-<a class="btn secondary small-btn" [routerLink]="['/produtos',product().id]">Personalizar <span aria-hidden="true">→</span>
+<a [routerLink]="['/produtos', product().id]" class="product-image">
+  <img [src]="product().image" [alt]="product().name" loading="lazy" />
+  @if (product().priority === "A") {
+    <span class="badge">Em destaque</span>
+  }
 </a>
-</div>
+<div class="product-info">
+  <span class="eyebrow">{{ product().category }}</span>
+  <h3>
+    <a [routerLink]="['/produtos', product().id]">{{ product().name }}</a>
+  </h3>
+  <p>{{ product().description }}</p>
+  <div class="product-bottom">
+    <span class="muted small">Sob orçamento</span>
+    <a
+      class="btn secondary small-btn"
+      [routerLink]="['/produtos', product().id]"
+      >Personalizar <span aria-hidden="true">→</span>
+    </a>
+  </div>
 </div>
