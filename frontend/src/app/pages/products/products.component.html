@@ -1,0 +1,31 @@
+<section class="shell page">
+<div class="breadcrumb">
+<a routerLink="/">Início</a>
+<span>/</span> Produtos</div>
+<div class="page-heading">
+<div>
+<span class="eyebrow">CATÁLOGO</span>
+<h1>Todos os produtos</h1>
+<p class="lead">Encontre o que precisa e personalize para a sua ocasião.</p>
+</div>
+</div>
+<div class="catalog-layout">
+<aside class="filters">
+<h3>Categorias</h3>
+<div class="pills">
+<button [class.active]="category()===''" [attr.aria-pressed]="category()===''" (click)="category.set('')">Todos os produtos</button>@for(c of categories();track c.id){<button [class.active]="category()===c.id" [attr.aria-pressed]="category()===c.id" (click)="category.set(c.id)">{{c.name}}</button>}</div>
+</aside>
+<div class="catalog-main">
+<label class="search catalog-search">
+<span aria-hidden="true">⌕</span>
+<input aria-label="Pesquisar no catálogo" placeholder="Buscar no catálogo..." [value]="query()" (input)="query.set($any($event.target).value)">
+</label>@if(loading()){<p role="status">Carregando catálogo...</p>}@else if(error()){<p class="error" role="alert">{{error()}}</p>
+<button class="btn secondary" (click)="load()">Tentar novamente</button>}@else{<p class="muted count" role="status">{{filtered().length}} produto(s) encontrado(s)</p>
+<div class="product-grid">@for(p of filtered();track p.id){<article fe-product-card [product]="p">
+</article>}@empty{<div class="panel empty">
+<h2>Nenhum produto encontrado</h2>
+<p>Tente outro termo ou categoria.</p>
+<button class="btn secondary" (click)="query.set('');category.set('')">Limpar filtros</button>
+</div>}</div>}</div>
+</div>
+</section>

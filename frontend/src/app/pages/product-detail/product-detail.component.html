@@ -1,0 +1,29 @@
+<section class="shell page">
+<div class="breadcrumb">
+<a routerLink="/">Início</a>
+<span>/</span>
+<a routerLink="/produtos">Produtos</a>
+<span>/</span> Detalhes</div>@if(product();as p){<div class="detail-grid">
+<div class="detail-image">
+<img [src]="p.image" [alt]="p.name">
+<span>Imagem ilustrativa</span>
+</div>
+<div class="detail-content">
+<span class="eyebrow">{{p.category}}</span>
+<h1>{{p.name}}</h1>
+<p class="lead">{{p.description}}</p>
+<div class="quote-callout">
+<strong>Orçamento personalizado</strong>
+<p>Preço e prazo serão confirmados de acordo com a quantidade, o material e os detalhes do seu pedido.</p>
+</div>
+<form [formGroup]="form" (ngSubmit)="add()" class="form">
+<label>Quantidade<input type="number" min="1" max="100000" step="1" formControlName="quantity">
+</label>
+<label>Detalhes da personalização<textarea formControlName="details" maxlength="300" rows="4" placeholder="Ex.: tamanhos, cores, dimensões ou material...">
+</textarea>
+</label>
+<button class="btn primary" [disabled]="form.invalid">Adicionar ao orçamento +</button>
+</form>@if(message()){<p class="notice" role="status">{{message()}}</p>
+<a class="btn secondary" routerLink="/orcamento">Ver meu orçamento →</a>}</div>
+</div>}@else if(error()){<p class="error" role="alert">{{error()}}</p>
+<a class="btn secondary" routerLink="/produtos">Voltar ao catálogo</a>}@else{<p role="status">Carregando produto...</p>}</section>

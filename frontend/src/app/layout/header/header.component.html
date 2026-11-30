@@ -1,0 +1,47 @@
+<header>
+<div class="topbar">
+<div class="shell topbar-inner">
+<span>Gráfica e personalizados · Santo Anastácio – SP</span>
+<a routerLink="/contato">Precisa de ajuda? <strong>Atendimento</strong>
+</a>
+</div>
+</div>
+<div class="shell nav">
+<a class="brand" routerLink="/" aria-label="Flash Express início">
+<span class="brand-icon" aria-hidden="true">ϟ</span>
+<span>flash<span class="brand-accent">express</span>
+<small>GRÁFICA & PERSONALIZAÇÃO</small>
+</span>
+</a>
+<form class="global-search" (submit)="search($event)">
+<label class="sr-only" for="global-search">Qual produto você procura?</label>
+<input id="global-search" name="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Qual produto você procura?">
+<button type="submit" aria-label="Pesquisar">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="10.5" cy="10.5" r="6.5"/>
+<path d="m16 16 4 4"/>
+</svg>
+</button>
+</form>
+<a class="btn nav-quote" routerLink="/orcamento">
+<svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+<path d="M5 8h14l2 13H3L5 8Z"/>
+<path d="M8 9V6a4 4 0 0 1 8 0v3"/>
+</svg> <span>Orçamento</span>
+<span class="counter">{{cart.count()}}</span>
+</a>
+<button class="menu-toggle" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()" aria-label="Menu de navegação">☰</button>
+</div>
+<div class="category-nav">
+<nav class="shell" [class.open]="menu()" (click)="menu.set(false)">
+<a class="all-products" routerLink="/produtos">☰ Todos os produtos</a>
+<a routerLink="/produtos" [queryParams]="{categoria:'impressoes'}">Impressões</a>
+<a routerLink="/produtos" [queryParams]="{categoria:'adesivos'}">Adesivos e etiquetas</a>
+<a routerLink="/produtos" [queryParams]="{categoria:'vestuario'}">Vestuário</a>
+<a routerLink="/produtos" [queryParams]="{categoria:'presentes'}">Brindes e presentes</a>
+<a routerLink="/produtos" [queryParams]="{categoria:'empresarial'}">Empresarial</a>
+<a routerLink="/produtos" [queryParams]="{categoria:'divulgacao'}">Divulgação</a>
+<a routerLink="/sobre">Sobre nós</a>
+</nav>
+</div>
+</header>

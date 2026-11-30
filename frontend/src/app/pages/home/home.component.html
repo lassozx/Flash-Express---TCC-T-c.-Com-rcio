@@ -1,0 +1,39 @@
+<section class="shell home-top">
+<div class="hero">
+<div class="hero-copy">
+<span class="eyebrow hero-eyebrow">GRÁFICA E PERSONALIZAÇÃO</span>
+<h1>Imprima suas ideias.<br>Transforme sua marca.</h1>
+<p>Do cartão de visita ao presente personalizado, encontre soluções gráficas para cada necessidade.</p>
+<a class="btn hero-button" routerLink="/produtos">Conhecer produtos <span aria-hidden="true">→</span>
+</a>
+</div>
+<div class="hero-art" aria-hidden="true">
+<img src="/images/hero.svg" alt="">
+</div>
+</div>
+</section>
+<section class="shell section">
+<div class="section-head">
+<div>
+<span class="eyebrow">EXPLORE</span>
+<h2>Categorias de produtos</h2>
+</div>
+<a routerLink="/produtos" class="text-link">Ver todos →</a>
+</div>
+<div class="category-grid">@for(c of categoryCards;track c.id){<a class="category-card" routerLink="/produtos" [queryParams]="{categoria:c.id}">
+<img [src]="c.image" alt="" loading="lazy">
+<strong>{{c.name}}</strong>
+</a>}</div>
+</section>
+
+<section class="shell section">
+<div class="business-banner">
+<div>
+<span class="eyebrow">PARA PEQUENOS NEGÓCIOS</span>
+<h2>Valorize a sua marca</h2>
+<p>Cartões, etiquetas, embalagens e materiais para divulgar o seu negócio.</p>
+<a class="btn primary" routerLink="/produtos" [queryParams]="{categoria:'empresarial'}">Ver produtos empresariais →</a>
+</div>
+<img src="/images/cartoes.webp" alt="Imagem ilustrativa de cartões de visita" loading="lazy">
+</div>
+</section>
