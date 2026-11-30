@@ -1,0 +1,20 @@
+{
+  "name": "flash-express-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "build": "tsc --noEmit false --rewriteRelativeImportExtensions --rootDir src --outDir dist",
+    "dev": "npm run build && node --env-file-if-exists=.env --watch dist/server.js",
+    "start": "npm run build && node --env-file-if-exists=.env dist/server.js",
+    "test": "node --experimental-strip-types --test tests/api.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "~5.9.2"
+  }
+}
